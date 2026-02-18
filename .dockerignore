@@ -1,0 +1,12 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+.venv
+.env
+models/
+*.egg-info
+dist/
+build/
+.python-version
+README.md

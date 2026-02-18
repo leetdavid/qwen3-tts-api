@@ -1,0 +1,22 @@
+[project]
+name = "qwen3-tts-api"
+version = "1.0.0"
+description = "OpenAI-compatible TTS API server powered by Qwen3-TTS"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "qwen-tts",
+    "fastapi[standard]",
+    "uvicorn[standard]",
+    "soundfile",
+    "huggingface-hub[cli]",
+    "pydantic>=2.0",
+    "torch>=2.1",
+]
+
+[project.optional-dependencies]
+flash = ["flash-attn"]
+
+[project.scripts]
+qwen3-tts-api = "main:main"
+download-models = "download_models:main"

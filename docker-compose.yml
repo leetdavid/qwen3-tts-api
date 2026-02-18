@@ -1,0 +1,25 @@
+services:
+  qwen3-tts-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount local models directory to avoid re-downloading
+      - ./models:/app/models
+    environment:
+      - MODEL_DIR=/app/models
+      - MODEL_SIZE=1.7B
+      - DEVICE=cuda:0
+      # Uncomment to load all model variants:
+      # - MODEL_VARIANT=all
+    # Pass through all GPUs
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Override to load different model variants:
+    # command: ["python", "main.py", "--model-variant", "all"]
+    restart: unless-stopped
